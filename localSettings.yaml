@@ -226,6 +226,8 @@ modifyLineBreaks:
         manipulateSentences: 1              # 0/1
         removeSentenceLineBreaks: 1         # 0/1
         multipleSpacesToSingle: 1           # 0/1
+        sentencesFollow:
+            rightBrace: 0                   # 0/1（1だと数字で始まる行の後ろで，\ref{..}や\qty{..}{..}の直後の日本語が文頭と判定され改行される）
         sentencesBeginWith:
             A-Z: 1                          # 0/1
             a-z: 0                          # 0/1（1だと.pdf等の拡張子を誤って文末と判定するため無効化）

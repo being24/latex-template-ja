@@ -70,6 +70,10 @@
     "latex-workshop.formatting.tex-fmt.args": [
         "%DIR%/bin/linter-tex-fmt.sh"
     ],
+    "latex-workshop.formatting.badness.path": "sh",
+    "latex-workshop.formatting.badness.args": [
+        "%DIR%/bin/linter-badness.sh",
+    ],
     "editor.wordSeparators": "./\\()\"'-:,.;<>~!@#$%^&*|+=[]{}`~?．。，、（）「」［］｛｝《》てにをはがのともへでや",
     "editor.formatOnSave": false
 }

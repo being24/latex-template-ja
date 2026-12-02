@@ -6,8 +6,13 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # it (e.g. host-side, not the Dev Container), re-exec this script inside the
 # container instead of failing.
 if ! command -v tex-fmt >/dev/null 2>&1; then
-    exec docker run --rm -u "$(id -u):$(id -g)" -v "$REPO_ROOT:/workdir" -w /workdir ghcr.io/being24/latex-docker bash /workdir/bin/linter-tex-fmt.sh "$@"
+    # --stdin（LaTeX Workshop の整形）では標準入力をコンテナへ渡す
+    case " $* " in *" --stdin "*) IT=-i ;; *) IT= ;; esac
+    exec docker run --rm $IT -u "$(id -u):$(id -g)" -v "$REPO_ROOT:/workdir" -w /workdir ghcr.io/being24/latex-docker bash /workdir/bin/linter-tex-fmt.sh "$@"
 fi
+
+# LaTeX Workshop は --stdin を付けて、標準入力の本文を整形した結果を標準出力から受け取る
+case " $* " in *" --stdin "*) exec tex-fmt -n "$@" ;; esac
 
 cd "$REPO_ROOT"
 FILES=$(find ./ -type f \( -name "*.tex" \) -not -name '__latexindent_temp.tex')

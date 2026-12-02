@@ -66,9 +66,9 @@
     //     "-r",
     //     "%DOC%"
     // ],
-    "latex-workshop.formatting.tex-fmt.path": "tex-fmt",
+    "latex-workshop.formatting.tex-fmt.path": "sh",
     "latex-workshop.formatting.tex-fmt.args": [
-        "-n"
+        "%DIR%/bin/linter-tex-fmt.sh"
     ],
     "editor.wordSeparators": "./\\()\"'-:,.;<>~!@#$%^&*|+=[]{}`~?．。，、（）「」［］｛｝《》てにをはがのともへでや",
     "editor.formatOnSave": false
